@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+// Filter button styles
+.filter-button {
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Mobile responsive styles
+@media (max-width: 768px) {
+  .filter-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .filter-stat-item {
+    padding: 0.75rem;
+
+    .stat-number {
+      font-size: 1.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+    }
+  }
+}
+
+// Focus states for accessibility
+button:focus,
+select:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}

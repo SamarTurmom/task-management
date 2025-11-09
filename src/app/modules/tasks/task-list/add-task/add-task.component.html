@@ -1,0 +1,91 @@
+<div class="bg-white rounded-lg shadow-lg p-6 max-w-2xl mx-auto">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Add New Task</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <!-- Title Field -->
+    <div class="space-y-2">
+      <label for="title" class="block text-sm font-medium text-gray-700">
+        Task Title *
+      </label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        placeholder="Enter task title"
+        [class]="
+          isFieldInvalid('title')
+            ? 'w-full px-3 py-2 border border-red-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent'
+            : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+        "
+      />
+      <div *ngIf="isFieldInvalid('title')" class="text-red-600 text-sm">
+        {{ getFieldError("title") }}
+      </div>
+    </div>
+
+    <!-- Description Field -->
+    <div class="space-y-2">
+      <label for="description" class="block text-sm font-medium text-gray-700">
+        Task Description *
+      </label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="4"
+        placeholder="Enter detailed task description"
+        [class]="
+          isFieldInvalid('description')
+            ? 'w-full px-3 py-2 border border-red-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent resize-vertical'
+            : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-vertical'
+        "
+      ></textarea>
+      <div *ngIf="isFieldInvalid('description')" class="text-red-600 text-sm">
+        {{ getFieldError("description") }}
+      </div>
+    </div>
+
+    <!-- Status Field -->
+    <div class="space-y-2">
+      <label for="status" class="block text-sm font-medium text-gray-700">
+        Task Status *
+      </label>
+      <select
+        id="status"
+        formControlName="status"
+        [class]="
+          isFieldInvalid('status')
+            ? 'w-full px-3 py-2 border border-red-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent'
+            : 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+        "
+      >
+        <option *ngFor="let option of statusOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      <div *ngIf="isFieldInvalid('status')" class="text-red-600 text-sm">
+        {{ getFieldError("status") }}
+      </div>
+    </div>
+    <!-- Form Actions -->
+    <div class="flex gap-4 justify-end pt-4">
+      <button
+        type="button"
+        (click)="onCancel()"
+        class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        [disabled]="isSubmitting || taskForm.invalid"
+        [class]="
+          isSubmitting || taskForm.invalid
+            ? 'px-6 py-2 bg-gray-400 text-white rounded-lg cursor-not-allowed'
+            : 'px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors'
+        "
+      >
+        {{ isSubmitting ? "Adding..." : "Add Task" }}
+      </button>
+    </div>
+  </form>
+</div>
